@@ -1,0 +1,41 @@
+:root{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#211f1f;background:#f5f5f5;font-synthesis:none}
+*{box-sizing:border-box}body{margin:0}.app{width:min(100%,620px);margin:auto;padding:22px 16px 40px}.top,.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.top{margin:8px 2px 22px}.eyebrow{font-size:.7rem;letter-spacing:.13em;font-weight:800;color:#8b8585;margin:0 0 5px}h1{font-size:1.8rem;line-height:1.1;margin:0}h2{font-size:1.12rem;margin:0}h2 small{font-size:.85rem;font-weight:500;color:#777}.mark{width:44px;height:44px;display:grid;place-items:center;border-radius:14px;background:#b91c1c;color:white;font-size:1.8rem;font-weight:800}.panel{background:white;border:1px solid #e9e6e6;border-radius:18px;padding:19px;margin:13px 0;box-shadow:0 3px 14px #00000008}.progress-panel{background:#fffafa;border-color:#f2dddd}.progress-panel h2{font-size:2rem;margin:4px 0}.target-pill{background:#f7e8e8;color:#8e1717;padding:8px 11px;border-radius:30px;font-size:.85rem}.track{height:11px;border-radius:20px;background:#f0e6e6;overflow:hidden;margin:15px 0 9px}.fill{height:100%;width:0;background:#b91c1c;border-radius:20px;transition:width .2s}.muted,.hint{color:#777;font-size:.88rem}.muted{margin:0}.hint{line-height:1.45;margin:12px 0 0}.log-panel h2,.target-panel h2{margin-bottom:15px}.log-controls,.target-edit,.backup-actions{display:flex;gap:10px;align-items:end}.field{display:flex;flex-direction:column;gap:6px;font-size:.8rem;font-weight:700;color:#625c5c}.grow{flex:1}input{width:100%;min-width:0;padding:12px;border:1px solid #ddd5d5;border-radius:10px;font:inherit;font-size:1rem;background:white;color:#222}button,.secondary,.file-label{border:0;border-radius:11px;padding:12px 15px;font:inherit;font-weight:750;cursor:pointer;text-align:center}.primary{background:#b91c1c;color:white;white-space:nowrap}.secondary{background:#f2eeee;color:#4d4545}.stepper{width:46px;height:44px;padding:0;background:#f4e7e7;color:#9e1717;font-size:1.5rem}.target-controls{display:flex;align-items:center;justify-content:center;gap:25px;margin:0 0 17px}.target-controls strong{font-size:2rem;min-width:70px;text-align:center}.goal-icon{font-size:1.6rem;color:#b91c1c}.target-edit{align-items:end}.entries{margin-top:12px}.entry{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-top:1px solid #eee;gap:10px}.entry:first-child{border-top:0}.entry-time{font-size:.82rem;color:#777}.entry-count{font-weight:800}.delete{background:transparent;color:#9a7777;padding:6px 9px;font-size:.82rem}.empty{color:#888;font-size:.9rem;padding:6px 0}.text-button{background:transparent;color:#a21b1b;padding:6px}.history-day{padding:12px 0;border-top:1px solid #eee}.history-day:first-child{border-top:0}.history-day strong{display:block}.history-day span{color:#777;font-size:.85rem}.file-label{display:inline-block;cursor:pointer}.toast{min-height:0;color:#287447;font-size:.85rem;margin-top:8px}.backup-actions{align-items:center;flex-wrap:wrap}footer{text-align:center;color:#999;font-size:.8rem;padding:15px}.done{color:#237447}@media(max-width:420px){.log-controls{align-items:stretch;flex-direction:column}.log-controls .primary{width:100%}.target-edit{align-items:stretch;flex-direction:column}.target-edit button{width:100%}}
+.manual-grid{display:grid;grid-template-columns:1.2fr 1fr .8fr;gap:9px;margin:14px 0}
+.full-button{width:100%}
+.entry-actions{display:flex;gap:4px;align-items:center}
+.entry-actions button{padding:7px 9px;font-size:.8rem}
+.entry-main{min-width:0;flex:1}
+.edit-form{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;padding:12px 0;border-top:1px solid #eee}
+.edit-form label{font-size:.75rem;font-weight:700;color:#625c5c;display:flex;flex-direction:column;gap:5px}
+.edit-form input{padding:9px;font-size:.9rem}
+.edit-actions{grid-column:1/-1;display:flex;gap:8px;justify-content:flex-end}
+.danger{background:#f8e8e8;color:#9e1717}
+@media(max-width:420px){.manual-grid{grid-template-columns:1fr 1fr}.manual-grid label:first-child{grid-column:1/-1}.edit-form{grid-template-columns:1fr 1fr}.edit-form label:last-of-type{grid-column:1/-1}}
+
+/* Achievements dashboard */
+.achievements-panel{border-color:#eadede;background:#fff}
+.trophy{font-size:1.65rem;color:#b91c1c}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:16px 0}
+.stat{background:#faf5f5;border-radius:12px;padding:12px 8px;text-align:center;min-width:0}
+.stat strong{display:block;font-size:1.45rem;color:#9f1d1d;font-variant-numeric:tabular-nums}
+.stat span{display:block;color:#777;font-size:.72rem;margin-top:3px}
+.achievement-summary{display:grid;grid-template-columns:1fr 1fr;gap:12px;border-top:1px solid #eee;padding:15px 0}
+.achievement-summary>div{display:flex;flex-direction:column;gap:4px}
+.stars{font-size:1.8rem;letter-spacing:3px;color:#c18a16}
+.big-stat{font-size:1.8rem;color:#9f1d1d}
+.milestone-box{background:#faf8f8;border-radius:12px;padding:12px;margin:3px 0 16px}
+.milestones{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.milestone{font-size:.75rem;border-radius:20px;padding:6px 9px;background:#eee;color:#888}
+.milestone.earned{background:#f8edcf;color:#805c0a;font-weight:800}
+.chart-head{display:flex;justify-content:space-between;align-items:center;margin:14px 0 8px}
+.chart-head .hint{margin:0}
+.bar-chart{height:126px;display:flex;align-items:end;gap:3px;padding:8px 2px 0;border-bottom:1px solid #ddd}
+.bar-wrap{height:100%;flex:1;display:flex;flex-direction:column;justify-content:end;align-items:center;min-width:0;position:relative}
+.bar{width:100%;max-width:13px;background:#bd3838;border-radius:4px 4px 0 0;min-height:2px}
+.bar.goal-met{background:#8e1717}
+.bar-label{font-size:.55rem;color:#888;margin-top:4px;white-space:nowrap}
+.chart-legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.72rem;color:#777;margin-top:8px}
+.chart-legend i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#bd3838;margin-right:4px}
+.chart-legend i.goal-dot{background:#8e1717}
+.history-stars{float:right;color:#b17b12!important;font-weight:800;letter-spacing:1px}
+@media(max-width:420px){.stats-grid{grid-template-columns:repeat(2,1fr)}}

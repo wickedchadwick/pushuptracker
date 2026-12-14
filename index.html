@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#b91c1c">
+  <title>Daily Push-Up Tracker</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <header class="top">
+      <div>
+        <p class="eyebrow">YOUR PERSONAL FITNESS LOG</p>
+        <h1>Push-Up Tracker</h1>
+      </div>
+      <span class="mark" aria-hidden="true">↑</span>
+    </header>
+
+    <section class="panel progress-panel">
+      <div class="section-head">
+        <div><p class="eyebrow">TODAY'S PROGRESS</p><h2 id="todayTotal">0 <small>push-ups</small></h2></div>
+        <div class="target-pill">Goal: <strong id="targetLabel">20</strong></div>
+      </div>
+      <div class="track"><div id="progressFill" class="fill"></div></div>
+      <p id="progressMessage" class="muted">Let's get started.</p>
+    </section>
+
+    <section class="panel achievements-panel">
+      <div class="section-head">
+        <div><p class="eyebrow">YOUR PROGRESS</p><h2>Achievements &amp; stats</h2></div>
+        <span class="trophy" aria-hidden="true">★</span>
+      </div>
+      <div class="stats-grid">
+        <div class="stat"><strong id="lifetimeTotal">0</strong><span>Total push-ups</span></div>
+        <div class="stat"><strong id="dailyAverage">0</strong><span>Average per day</span></div>
+        <div class="stat"><strong id="currentStreak">0</strong><span>Current streak</span></div>
+        <div class="stat"><strong id="bestStreak">0</strong><span>Best streak</span></div>
+      </div>
+      <div class="achievement-summary">
+        <div><span class="eyebrow">TODAY'S STARS</span><strong id="todayStars" class="stars">☆☆☆</strong><span id="todayBadgeText" class="hint">Reach your goal to earn your first star.</span></div>
+        <div><span class="eyebrow">GOALS COMPLETED</span><strong id="goalDays" class="big-stat">0</strong><span class="hint">days at or above target</span></div>
+      </div>
+      <div class="milestone-box">
+        <strong>Best streak milestones</strong>
+        <div id="streakMilestones" class="milestones"></div>
+      </div>
+      <div class="chart-head"><strong>Last 30 days</strong><span class="hint">Daily push-ups</span></div>
+      <div id="progressChart" class="bar-chart" role="img" aria-label="Daily push-up totals for the last 30 days"></div>
+      <div class="chart-legend"><span><i></i> Below daily goal</span><span><i class="goal-dot"></i> Goal reached</span></div>
+      <p class="hint">Your lifetime dashboard begins November 7, 2026. Averages include every calendar day since your start date.</p>
+    </section>
+
+    <section class="panel log-panel">
+      <p class="eyebrow">QUICK LOG</p>
+      <h2>Record a set</h2>
+      <div class="log-controls">
+        <label class="field grow">Reps per tap
+          <input id="repsInput" type="number" min="1" max="500" value="10" inputmode="numeric">
+        </label>
+        <button id="logButton" class="primary">＋ Log push-ups</button>
+      </div>
+      <p class="hint">Each tap records the number of reps, along with the date and exact time.</p>
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    </section>
+
+    <section class="panel target-panel">
+      <div class="section-head">
+        <div><p class="eyebrow">DAILY GOAL</p><h2>Set your target</h2></div>
+        <span class="goal-icon">◎</span>
+      </div>
+      <div class="target-controls">
+        <button id="minusTarget" class="stepper" aria-label="Decrease target">−</button>
+        <strong id="targetValue">20</strong>
+        <button id="plusTarget" class="stepper" aria-label="Increase target">＋</button>
+      </div>
+      <div class="target-edit">
+        <label class="field grow">Or enter a new target
+          <input id="targetInput" type="number" min="1" max="10000" value="20" inputmode="numeric">
+        </label>
+        <button id="saveTarget" class="secondary">Save target</button>
+      </div>
+      <p class="hint">A target change applies from today onward. Your past exercise entries remain unchanged.</p>
+    </section>
+
+    <section class="panel">
+      <p class="eyebrow">BACKFILL YOUR WORKOUTS</p>
+      <h2>Add a previous workout</h2>
+      <p class="hint">Enter a workout you completed on an earlier date. You can also use this to add a missed entry.</p>
+      <div class="manual-grid">
+        <label class="field">Date
+          <input id="pastDate" type="date">
+        </label>
+        <label class="field">Time
+          <input id="pastTime" type="time" value="08:00">
+        </label>
+        <label class="field">Reps
+          <input id="pastReps" type="number" min="1" max="500" value="10" inputmode="numeric">
+        </label>
+      </div>
+      <button id="addPastEntry" class="secondary full-button">＋ Add previous workout</button>
+      <p id="manualStatus" class="hint" role="status"></p>
+    </section>
+
+    <section class="panel">
+      <div class="section-head">
+        <div><p class="eyebrow">TODAY</p><h2>Activity log</h2></div>
+        <strong id="setCount" class="muted">0 sets</strong>
+      </div>
+      <div id="entries" class="entries"><p class="empty">No push-ups logged yet today.</p></div>
+    </section>
+
+    <section class="panel">
+      <div class="section-head">
+        <div><p class="eyebrow">YOUR RECORDS</p><h2>History</h2></div>
+        <button id="showHistory" class="text-button">Show history</button>
+      </div>
+      <div id="history" hidden></div>
+      <p class="hint">Use Edit beside any entry to correct its date, time or repetition count.</p>
+    </section>
+
+    <section class="panel backup-panel">
+      <p class="eyebrow">BACKUP & RESTORE</p>
+      <h2>Keep your records safe</h2>
+      <p class="hint">Your data is saved on this device. Export a backup file regularly, or restore one here. Cloud sync can be connected in a later step.</p>
+      <div class="backup-actions">
+        <button id="exportButton" class="secondary">Download backup</button>
+        <label class="secondary file-label">Restore backup<input id="importInput" type="file" accept="application/json,.json" hidden></label>
+      </div>
+      <p id="backupStatus" class="hint" role="status"></p>
+    </section>
+
+    <footer>Simple tracking. Steady progress.</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

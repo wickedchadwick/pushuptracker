@@ -1,0 +1,9 @@
+{
+  "name": "Daily Push-Up Tracker",
+  "short_name": "Push-Up Log",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f5f5f5",
+  "theme_color": "#b91c1c",
+  "icons": []
+}
